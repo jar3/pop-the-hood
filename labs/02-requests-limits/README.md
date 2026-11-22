@@ -1,6 +1,6 @@
 # 02 · Requests and limits · Requests y limits
 
-- **Post:** —
+- **Post:** [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7530260233806516224/)
 - **Topic · Tema:** Kubernetes
 - **Level · Nivel:** beginner · inicial
 - **Time · Tiempo:** ~15 min
