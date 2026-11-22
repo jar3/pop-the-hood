@@ -1,0 +1,13 @@
+# Asks for a table for 1000 people: no node has room, it waits forever.
+# Pide una mesa para 1000 personas: ningún nodo tiene lugar, espera para siempre.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: too-big
+spec:
+  containers:
+    - name: app
+      image: busybox:1.37
+      command: ["sleep", "infinity"]
+      resources:
+        requests: {cpu: "1000"}

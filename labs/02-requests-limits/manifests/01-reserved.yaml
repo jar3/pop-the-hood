@@ -1,0 +1,14 @@
+# Requests = the table you reserve. Limits = the cap of the open bar.
+# Requests = la mesa que reservás. Limits = el tope de la barra libre.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reserved
+spec:
+  containers:
+    - name: app
+      image: busybox:1.37
+      command: ["sleep", "infinity"]
+      resources:
+        requests: {cpu: 100m, memory: 32Mi}
+        limits: {cpu: 100m, memory: 32Mi}

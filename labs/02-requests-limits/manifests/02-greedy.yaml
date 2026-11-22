@@ -1,0 +1,15 @@
+# Drinks past the cap: "tail /dev/zero" eats memory until it hits the limit.
+# Se pasa del tope: "tail /dev/zero" come memoria hasta chocar con el límite.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: greedy
+spec:
+  restartPolicy: Never
+  containers:
+    - name: app
+      image: busybox:1.37
+      command: ["tail", "/dev/zero"]
+      resources:
+        requests: {memory: 32Mi}
+        limits: {memory: 64Mi}
