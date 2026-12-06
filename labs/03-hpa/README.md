@@ -1,6 +1,6 @@
 # 03 · HPA: open more cashiers when there's a queue · HPA: abrir más cajas cuando hay cola
 
-- **Post:** —
+- **Post:** [LinkedIn](https://www.linkedin.com/feed/update/urn:li:share:7535328382180528128/)
 - **Topic · Tema:** Kubernetes
 - **Level · Nivel:** intermediate · intermedio
 - **Time · Tiempo:** ~20 min
