@@ -1,0 +1,25 @@
+# Open another cashier when the average CPU goes over 50% of what was reserved.
+# Abrir otra caja cuando la CPU promedio pasa el 50% de lo reservado.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: web
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: web
+  minReplicas: 1
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 50
+  behavior:
+    scaleDown:
+      # Close cashiers 30 s after the queue is gone (default: 5 minutes).
+      # Cerrar cajas 30 s después de que se fue la cola (por defecto: 5 minutos).
+      stabilizationWindowSeconds: 30

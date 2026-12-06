@@ -1,0 +1,12 @@
+# metrics-server measures CPU and memory; the HPA needs it.
+# --kubelet-insecure-tls is only for local clusters like kind.
+# metrics-server mide CPU y memoria; el HPA lo necesita.
+# --kubelet-insecure-tls es solo para clusters locales como kind.
+resources:
+  - https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.9.1/components.yaml
+patches:
+  - target: {kind: Deployment, name: metrics-server}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --kubelet-insecure-tls
